@@ -270,6 +270,27 @@
       border-radius: 8px;
       display: block;
     }
+    .qr-dialog-panel.child-qr-panel img {
+      width: min(100%, 420px);
+      max-height: min(70dvh, 420px);
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .child-qr-name {
+      margin: 0;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .child-qr-hint {
+      margin: 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
     .qr-dialog-actions {
       display: flex;
       flex-wrap: wrap;
@@ -397,7 +418,10 @@
             </div>
             <p class="purpose">網路交友與性影像誘騙防制互動教材。</p>
             <p class="note">用於個案或國小學童時，請由受過訓練的專業人員全程陪同，不要讓孩子單獨使用。</p>
-            <a class="open" href="https://stop-dsv-tw.github.io/see-the-hook/?src=portal" target="_blank" rel="noopener">開啟</a>
+            <div class="actions">
+              <a class="open" href="https://stop-dsv-tw.github.io/see-the-hook/?src=portal" target="_blank" rel="noopener">開啟</a>
+              <button type="button" class="open open-secondary child-qr-open" aria-haspopup="dialog" aria-controls="child-qr-dialog" data-name="看穿這一局" data-src="child-qr-see-the-hook.png" data-url="https://stop-dsv-tw.github.io/see-the-hook/?ref=qr-child">給孩子掃</button>
+            </div>
           </article>
 
           <article class="card" data-group="students">
@@ -408,7 +432,10 @@
             </div>
             <p class="purpose">親密關係與數位性影像界線互動教材。</p>
             <p class="note">用於個案時，請由受過訓練的專業人員全程陪同，不要讓個案單獨使用。</p>
-            <a class="open" href="https://stop-dsv-tw.github.io/boundaries/?src=portal" target="_blank" rel="noopener">開啟</a>
+            <div class="actions">
+              <a class="open" href="https://stop-dsv-tw.github.io/boundaries/?src=portal" target="_blank" rel="noopener">開啟</a>
+              <button type="button" class="open open-secondary child-qr-open" aria-haspopup="dialog" aria-controls="child-qr-dialog" data-name="說不，也可以" data-src="child-qr-boundaries.png" data-url="https://stop-dsv-tw.github.io/boundaries/?ref=qr-child">給孩子掃</button>
+            </div>
           </article>
 
           <article class="card" data-group="students">
@@ -419,7 +446,10 @@
             </div>
             <p class="purpose">視訊交友詐財與性勒索防制互動教材（男性向）。</p>
             <p class="note">用於個案時，請由受過訓練的專業人員全程陪同，不要讓個案單獨使用。</p>
-            <a class="open" href="https://stop-dsv-tw.github.io/pause-first/?src=portal" target="_blank" rel="noopener">開啟</a>
+            <div class="actions">
+              <a class="open" href="https://stop-dsv-tw.github.io/pause-first/?src=portal" target="_blank" rel="noopener">開啟</a>
+              <button type="button" class="open open-secondary child-qr-open" aria-haspopup="dialog" aria-controls="child-qr-dialog" data-name="別衝動" data-src="child-qr-pause-first.png" data-url="https://stop-dsv-tw.github.io/pause-first/?ref=qr-child">給孩子掃</button>
+            </div>
           </article>
         </div>
       </section>
@@ -475,6 +505,21 @@
     </div>
   </dialog>
 
+  <dialog id="child-qr-dialog" class="qr-dialog" aria-labelledby="child-qr-name">
+    <div class="qr-dialog-panel child-qr-panel">
+      <div class="qr-dialog-head">
+        <h2 id="child-qr-kicker">給孩子掃</h2>
+        <button type="button" class="qr-dialog-close" id="child-qr-close" aria-label="關閉">×</button>
+      </div>
+      <p class="child-qr-name" id="child-qr-name"></p>
+      <img id="child-qr-img" width="592" height="592" alt="">
+      <p class="child-qr-hint">請孩子用手機掃描，只會開啟這一則教材。</p>
+      <div class="qr-dialog-actions">
+        <button type="button" class="ghost" id="child-qr-close-btn">關閉</button>
+      </div>
+    </div>
+  </dialog>
+
 
   <script>
     (function () {
@@ -496,7 +541,7 @@
       var dialog = document.getElementById("parent-qr-dialog");
       var openBtn = document.getElementById("parent-qr-open");
       var copyBtn = document.getElementById("parent-qr-copy");
-      if (!dialog || !openBtn) return;
+      if (dialog && openBtn) {
 
       function openDialog() {
         if (typeof dialog.showModal === "function") dialog.showModal();
@@ -535,6 +580,43 @@
           window.prompt("複製這個連結", url);
         }
       });
+      }
+
+      var childDialog = document.getElementById("child-qr-dialog");
+      var childName = document.getElementById("child-qr-name");
+      var childImg = document.getElementById("child-qr-img");
+      var childOpener = null;
+      if (childDialog && childName && childImg) {
+        function openChild(btn) {
+          var name = btn.getAttribute("data-name") || "";
+          var src = btn.getAttribute("data-src") || "";
+          var url = btn.getAttribute("data-url") || "";
+          childOpener = btn;
+          childName.textContent = name;
+          childImg.src = src;
+          childImg.alt = name + " 的 QR code，掃描後開啟 " + url;
+          if (typeof childDialog.showModal === "function") childDialog.showModal();
+          else childDialog.setAttribute("open", "");
+          document.getElementById("child-qr-close").focus();
+        }
+        function closeChild() {
+          if (typeof childDialog.close === "function") childDialog.close();
+          else childDialog.removeAttribute("open");
+          if (childOpener) childOpener.focus();
+        }
+        document.querySelectorAll(".child-qr-open").forEach(function (btn) {
+          btn.addEventListener("click", function () { openChild(btn); });
+        });
+        document.getElementById("child-qr-close").addEventListener("click", closeChild);
+        document.getElementById("child-qr-close-btn").addEventListener("click", closeChild);
+        childDialog.addEventListener("click", function (e) {
+          if (e.target === childDialog) closeChild();
+        });
+        childDialog.addEventListener("cancel", function (e) {
+          e.preventDefault();
+          closeChild();
+        });
+      }
     })();
   </script>
   <script data-goatcounter="https://stop-dsv-tw.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
