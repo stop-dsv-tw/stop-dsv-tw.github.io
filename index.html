@@ -378,7 +378,7 @@
     <div class="wrap">
       <p class="kicker">stop-dsv-tw</p>
       <h1><span class="nowrap">數位性暴力／</span><wbr><span class="nowrap">性剝削防治工具</span></h1>
-      <p class="lede">這是一組免費的宣導與實務輔助工具，由社工張博鈞個人製作，供機關、學校與<span class="nowrap">民間單位</span>使用。<br>目前有 4 項工具，可依對象選用。</p>
+      <p class="lede">這是一組免費的宣導與實務輔助工具，由社工張博鈞個人製作，供機關、學校與<span class="nowrap">民間單位</span>使用。<br>目前有 5 項工具，可依對象選用。</p>
     </div>
   </header>
 
@@ -389,6 +389,7 @@
         <button type="button" class="chip" data-filter="all" aria-pressed="true">全部</button>
         <button type="button" class="chip" data-filter="students" aria-pressed="false">學生教材</button>
         <button type="button" class="chip" data-filter="parents" aria-pressed="false">家長</button>
+        <button type="button" class="chip" data-filter="school" aria-pressed="false">學校</button>
       </div>
 
       <section class="group" data-group="students">
@@ -450,6 +451,23 @@
             <div class="actions">
               <a class="open" href="https://stop-dsv-tw.github.io/parent-next-step/?src=portal" target="_blank" rel="noopener">開啟</a>
               <button type="button" class="open open-secondary" id="parent-qr-open" aria-haspopup="dialog" aria-controls="parent-qr-dialog">給家長掃 QR</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="group" data-group="school">
+        <h2>給學校</h2>
+        <div class="grid">
+          <article class="card" data-group="school">
+            <h3>先停住，再處理</h3>
+            <div class="tags">
+              <span class="tag">國小、國中、高中職輔導室老師</span>
+            </div>
+            <p class="purpose">學生的性影像在校園流傳時，第一天做什麼、隔幾天怎麼陪學生回到班上的行動指引。</p>
+            <div class="actions">
+              <a class="open" href="https://stop-dsv-tw.github.io/school-next-step/?src=portal" target="_blank" rel="noopener">開啟</a>
+              <button type="button" class="open open-secondary child-qr-open" aria-haspopup="dialog" aria-controls="child-qr-dialog" data-title="給老師掃 QR" data-name="先停住，再處理" data-src="school-qr.png" data-url="https://stop-dsv-tw.github.io/school-next-step/?ref=qr-school">給老師掃 QR</button>
             </div>
           </article>
         </div>
@@ -577,6 +595,7 @@
           var src = btn.getAttribute("data-src") || "";
           var url = btn.getAttribute("data-url") || "";
           childOpener = btn;
+          document.getElementById("child-qr-title").textContent = btn.getAttribute("data-title") || "給孩子掃 QR";
           childImg.src = src;
           childImg.alt = name + "的直式 QR 圖，掃描後開啟 " + url;
           childDownload.href = src;
